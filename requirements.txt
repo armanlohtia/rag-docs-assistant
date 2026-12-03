@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+chromadb
+sentence-transformers
+streamlit
+prometheus-fastapi-instrumentator
+pytest
+ruff
+python-dotenv
