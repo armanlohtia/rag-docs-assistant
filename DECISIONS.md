@@ -62,3 +62,32 @@ integrity. Tutorials cover the first two; production systems check all three.
   you'd scale and redeploy them independently
 - Also means the UI can point at a remote API in production by changing
   API_URL — no code change
+
+### Benchmark results after fixing corpus language and chunking
+
+| MAX_CHARS | Chunks | Accuracy | Avg top-1 distance |
+|-----------|--------|----------|--------------------|
+| 1000      | 67     | 2/5 (40%)| 0.767              |
+| 1500      | 44     | 5/5 (100%)| 0.790             |
+| 2000      | 34     | 4/5 (80%)| 0.771              |
+
+### Decision
+Chose 1500 chars (the original default — but now justified with data, not guessed).
+
+### Rationale
+- 1000 fails catastrophically (2/5): smaller chunks lose enough context that
+  "key features" matched first-steps.md and "install FastAPI" matched index.md.
+  The top-1 distances were actually similar to 1500 (0.767 vs 0.790), which is
+  the key insight: a chunk can be a *confident wrong match*. Shorter distances
+  are not the goal — correct matches are.
+- 2000 fails on one query (path parameter → body.md): chunks are so large
+  that body.md's chunk containing path-param examples in a broader context
+  beat the dedicated path-params.md chunk.
+- 1500 hits the sweet spot: enough context per chunk to be unambiguous, tight
+  enough to stay topically coherent. 44 chunks is also the lowest risk for
+  the 8GB laptop ingestion constraint.
+
+### Key lesson from this experiment
+Accuracy, not distance, must drive the decision. My first instinct was to
+prefer 1000 because its average distance was slightly lower — that would
+have been a serious mistake. A 40% accuracy RAG system is worse than no RAG.

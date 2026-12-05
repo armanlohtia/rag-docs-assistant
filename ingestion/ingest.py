@@ -4,13 +4,14 @@ Run: python ingestion/ingest.py
 """
 from pathlib import Path
 import chromadb
+import os
 from sentence_transformers import SentenceTransformer
 
 DOCS_DIR = Path("docs")
 CHROMA_DIR = Path("chroma_db")
 COLLECTION_NAME = "docs"
 EMBED_MODEL = "all-MiniLM-L6-v2"
-MAX_CHARS = 1500
+MAX_CHARS = int(os.getenv("MAX_CHARS", "1500"))
 
 
 def load_docs(docs_dir: Path) -> list[dict]:

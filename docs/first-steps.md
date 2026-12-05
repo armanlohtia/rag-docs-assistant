@@ -1,18 +1,18 @@
-# Erste Schritte { #first-steps }
+# First Steps { #first-steps }
 
-Die einfachste FastAPI-Datei könnte wie folgt aussehen:
+The simplest FastAPI file could look like this:
 
 {* ../../docs_src/first_steps/tutorial001.py *}
 
-Kopieren Sie das in eine Datei `main.py`.
+Copy that to a file `main.py`.
 
-/// tip | Tipp
+/// tip
 
-FastAPI hat eine [offizielle Erweiterung für VS Code](https://marketplace.visualstudio.com/items?itemName=FastAPILabs.fastapi-vscode) (und Cursor), die viele Features bereitstellt, darunter einen Pfadoperation-Explorer, Pfadoperation-Suche, CodeLens-Navigation in Tests (Sprung zur Definition aus Tests) sowie Deployment und Logs von FastAPI Cloud, alles aus Ihrem Editor heraus.
+FastAPI has an [official extension for VS Code](https://marketplace.visualstudio.com/items?itemName=FastAPILabs.fastapi-vscode) (and Cursor), which provides a lot of features, including a path operation explorer, path operation search, CodeLens navigation in tests (jump to definition from tests), and FastAPI Cloud deployment and logs, all from your editor.
 
 ///
 
-Starten Sie den Live-Server:
+Run the live server:
 
 <div class="termy">
 
@@ -54,71 +54,71 @@ $ <font color="#4E9A06">uv run fastapi</font> dev
 
 </div>
 
-In der Konsolenausgabe sollte es eine Zeile geben, die ungefähr so aussieht:
+In the output, there's a line with something like:
 
 ```hl_lines="4"
 INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
 ```
 
-Diese Zeile zeigt die URL, unter der Ihre App auf Ihrem lokalen Computer bereitgestellt wird.
+That line shows the URL where your app is being served on your local machine.
 
-### Es testen { #check-it }
+### Check it { #check-it }
 
-Öffnen Sie Ihren Browser unter [http://127.0.0.1:8000](http://127.0.0.1:8000).
+Open your browser at [http://127.0.0.1:8000](http://127.0.0.1:8000).
 
-Sie werden die JSON-<abbr title="Response – Antwort: Daten, die der Server zum anfragenden Client zurücksendet">Response</abbr> sehen:
+You will see the JSON response as:
 
 ```JSON
 {"message": "Hello World"}
 ```
 
-### Interaktive API-Dokumentation { #interactive-api-docs }
+### Interactive API docs { #interactive-api-docs }
 
-Gehen Sie als Nächstes auf [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
+Now go to [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
 
-Sie werden die automatisch erzeugte, interaktive API-Dokumentation sehen (bereitgestellt durch [Swagger UI](https://github.com/swagger-api/swagger-ui)):
+You will see the automatic interactive API documentation (provided by [Swagger UI](https://github.com/swagger-api/swagger-ui)):
 
 ![Swagger UI](https://fastapi.tiangolo.com/img/index/index-01-swagger-ui-simple.png)
 
-### Alternative API-Dokumentation { #alternative-api-docs }
+### Alternative API docs { #alternative-api-docs }
 
-Gehen Sie nun auf [http://127.0.0.1:8000/redoc](http://127.0.0.1:8000/redoc).
+And now, go to [http://127.0.0.1:8000/redoc](http://127.0.0.1:8000/redoc).
 
-Dort sehen Sie die alternative, automatische Dokumentation (bereitgestellt durch [ReDoc](https://github.com/Redocly/redoc)):
+You will see the alternative automatic documentation (provided by [ReDoc](https://github.com/Redocly/redoc)):
 
 ![ReDoc](https://fastapi.tiangolo.com/img/index/index-02-redoc-simple.png)
 
 ### OpenAPI { #openapi }
 
-**FastAPI** generiert ein „Schema“ mit all Ihren APIs unter Verwendung des **OpenAPI**-Standards zur Definition von APIs.
+**FastAPI** generates a "schema" with all your API using the **OpenAPI** standard for defining APIs.
 
-#### „Schema“ { #schema }
+#### "Schema" { #schema }
 
-Ein „Schema“ ist eine Definition oder Beschreibung von etwas. Nicht der eigentliche Code, der es implementiert, sondern lediglich eine abstrakte Beschreibung.
+A "schema" is a definition or description of something. Not the code that implements it, but just an abstract description.
 
-#### API-„Schema“ { #api-schema }
+#### API "schema" { #api-schema }
 
-In diesem Fall ist [OpenAPI](https://github.com/OAI/OpenAPI-Specification) eine Spezifikation, die vorschreibt, wie ein Schema für Ihre API zu definieren ist.
+In this case, [OpenAPI](https://github.com/OAI/OpenAPI-Specification) is a specification that dictates how to define a schema of your API.
 
-Diese Schemadefinition enthält Ihre API-Pfade, die möglichen Parameter, welche diese entgegennehmen, usw.
+This schema definition includes your API paths, the possible parameters they take, etc.
 
-#### Daten-„Schema“ { #data-schema }
+#### Data "schema" { #data-schema }
 
-Der Begriff „Schema“ kann sich auch auf die Form von Daten beziehen, wie z. B. einen JSON-Inhalt.
+The term "schema" might also refer to the shape of some data, like a JSON content.
 
-In diesem Fall sind die JSON-Attribute und deren Datentypen, usw. gemeint.
+In that case, it would mean the JSON attributes, and data types they have, etc.
 
-#### OpenAPI und JSON Schema { #openapi-and-json-schema }
+#### OpenAPI and JSON Schema { #openapi-and-json-schema }
 
-OpenAPI definiert ein API-Schema für Ihre API. Dieses Schema enthält Definitionen (oder „Schemas“) der Daten, die von Ihrer API unter Verwendung von **JSON Schema**, dem Standard für JSON-Datenschemata, gesendet und empfangen werden.
+OpenAPI defines an API schema for your API. And that schema includes definitions (or "schemas") of the data sent and received by your API using **JSON Schema**, the standard for JSON data schemas.
 
-#### Die `openapi.json` testen { #check-the-openapi-json }
+#### Check the `openapi.json` { #check-the-openapi-json }
 
-Falls Sie wissen möchten, wie das rohe OpenAPI-Schema aussieht: FastAPI generiert automatisch ein JSON (Schema) mit den Beschreibungen Ihrer gesamten API.
+If you are curious about what the raw OpenAPI schema looks like, FastAPI automatically generates a JSON (schema) with the descriptions of all your API.
 
-Sie können es direkt einsehen unter: [http://127.0.0.1:8000/openapi.json](http://127.0.0.1:8000/openapi.json).
+You can see it directly at: [http://127.0.0.1:8000/openapi.json](http://127.0.0.1:8000/openapi.json).
 
-Es wird ein JSON angezeigt, welches ungefähr so aussieht:
+It will show a JSON starting with something like:
 
 ```JSON
 {
@@ -141,30 +141,30 @@ Es wird ein JSON angezeigt, welches ungefähr so aussieht:
 ...
 ```
 
-#### Wofür OpenAPI gedacht ist { #what-is-openapi-for }
+#### What is OpenAPI for { #what-is-openapi-for }
 
-Das OpenAPI-Schema ist die Grundlage für die beiden enthaltenen interaktiven Dokumentationssysteme.
+The OpenAPI schema is what powers the two interactive documentation systems included.
 
-Es gibt dutzende Alternativen, die alle auf OpenAPI basieren. Sie können jede dieser Alternativen problemlos zu Ihrer mit **FastAPI** erstellten Anwendung hinzufügen.
+And there are dozens of alternatives, all based on OpenAPI. You could easily add any of those alternatives to your application built with **FastAPI**.
 
-Ebenfalls können Sie es verwenden, um automatisch Code für Clients zu generieren, die mit Ihrer API kommunizieren. Zum Beispiel für Frontend-, Mobile- oder IoT-Anwendungen.
+You could also use it to generate code automatically, for clients that communicate with your API. For example, frontend, mobile or IoT applications.
 
-### Den App-`entrypoint` in `pyproject.toml` konfigurieren { #configure-the-app-entrypoint-in-pyproject-toml }
+### Configure the app `entrypoint` in `pyproject.toml` { #configure-the-app-entrypoint-in-pyproject-toml }
 
-Sie können in einer `pyproject.toml`-Datei konfigurieren, wo sich Ihre App befindet, z. B.:
+You can configure where your app is located in a `pyproject.toml` file like:
 
 ```toml
 [tool.fastapi]
 entrypoint = "main:app"
 ```
 
-Dieser `entrypoint` teilt dem `fastapi`-Befehl mit, dass er die App folgendermaßen importieren soll:
+That `entrypoint` will tell the `fastapi` command that it should import the app like:
 
 ```python
 from main import app
 ```
 
-Wenn Ihr Code so strukturiert wäre:
+If your code was structured like:
 
 ```
 .
@@ -173,40 +173,40 @@ Wenn Ihr Code so strukturiert wäre:
 │   ├── __init__.py
 ```
 
-Dann würden Sie den `entrypoint` so setzen:
+Then you would set the `entrypoint` as:
 
 ```toml
 [tool.fastapi]
 entrypoint = "backend.main:app"
 ```
 
-was äquivalent wäre zu:
+which would be equivalent to:
 
 ```python
 from backend.main import app
 ```
 
-### `fastapi dev` mit Pfad oder mit der CLI-Option `--entrypoint` { #fastapi-dev-with-path-or-with-entrypoint-cli-option }
+### `fastapi dev` with path or with `--entrypoint` CLI option { #fastapi-dev-with-path-or-with-entrypoint-cli-option }
 
-Sie können auch den Dateipfad an den Befehl `fastapi dev` übergeben, und er wird das zu verwendende FastAPI-App-Objekt erraten:
+You can also pass the file path to the `fastapi dev` command, and it will guess the FastAPI app object to use:
 
 ```console
 $ uv run fastapi dev main.py
 ```
 
-Oder Sie können die Option `--entrypoint` an den Befehl `fastapi dev` übergeben:
+Or, you can also pass the `--entrypoint` option to the `fastapi dev` command:
 
 ```console
 $ uv run fastapi dev --entrypoint main:app
 ```
 
-Aber Sie müssten sich daran erinnern, bei jedem Aufruf des `fastapi`-Befehls den korrekten Pfad\entrypoint zu übergeben.
+But you would have to remember to pass the correct path\entrypoint every time you call the `fastapi` command.
 
-Zusätzlich könnten andere Tools es nicht finden, z. B. die [VS Code-Erweiterung](../editor-support.md) oder [FastAPI Cloud](https://fastapicloud.com). Daher wird empfohlen, den `entrypoint` in `pyproject.toml` zu verwenden.
+Additionally, other tools might not be able to find it, for example the [VS Code Extension](../editor-support.md) or [FastAPI Cloud](https://fastapicloud.com), so it is recommended to use the `entrypoint` in `pyproject.toml`.
 
-### Ihre App deployen (optional) { #deploy-your-app-optional }
+### Deploy your app (optional) { #deploy-your-app-optional }
 
-Sie können optional Ihre FastAPI-App in der [FastAPI Cloud](https://fastapicloud.com) mit einem einzigen Befehl deployen. 🚀
+You can optionally deploy your FastAPI app to [FastAPI Cloud](https://fastapicloud.com) with a single command. 🚀
 
 <div class="termy">
 
@@ -222,206 +222,206 @@ Deploying to FastAPI Cloud...
 
 </div>
 
-Das CLI erkennt Ihre FastAPI-Anwendung automatisch und deployt sie in die Cloud. Wenn Sie nicht eingeloggt sind, wird Ihr Browser geöffnet, um die Authentifizierung abzuschließen.
+The CLI will automatically detect your FastAPI application and deploy it to the cloud. If you are not logged in, your browser will open to complete the authentication process.
 
-Das war’s! Jetzt können Sie Ihre App unter dieser URL aufrufen. ✨
+That's it! Now you can access your app at that URL. ✨
 
-## Zusammenfassung, Schritt für Schritt { #recap-step-by-step }
+## Recap, step by step { #recap-step-by-step }
 
-### Schritt 1: `FastAPI` importieren { #step-1-import-fastapi }
+### Step 1: import `FastAPI` { #step-1-import-fastapi }
 
 {* ../../docs_src/first_steps/tutorial001.py hl[1] *}
 
-`FastAPI` ist eine Python-Klasse, die die gesamte Funktionalität für Ihre API bereitstellt.
+`FastAPI` is a Python class that provides all the functionality for your API.
 
-/// note | Technische Details
+/// note | Technical Details
 
-`FastAPI` ist eine Klasse, die direkt von `Starlette` erbt.
+`FastAPI` is a class that inherits directly from `Starlette`.
 
-Sie können alle [Starlette](https://starlette.dev/)-Funktionalitäten auch mit `FastAPI` nutzen.
+You can use all the [Starlette](https://starlette.dev/) functionality with `FastAPI` too.
 
 ///
 
-### Schritt 2: Eine `FastAPI`-„Instanz“ erstellen { #step-2-create-a-fastapi-instance }
+### Step 2: create a `FastAPI` "instance" { #step-2-create-a-fastapi-instance }
 
 {* ../../docs_src/first_steps/tutorial001.py hl[3] *}
 
-In diesem Beispiel ist die Variable `app` eine „Instanz“ der Klasse `FastAPI`.
+Here the `app` variable will be an "instance" of the class `FastAPI`.
 
-Dies wird der Hauptinteraktionspunkt für die Erstellung all Ihrer APIs sein.
+This will be the main point of interaction to create all your API.
 
-### Schritt 3: Eine *Pfadoperation* erstellen { #step-3-create-a-path-operation }
+### Step 3: create a *path operation* { #step-3-create-a-path-operation }
 
-#### Pfad { #path }
+#### Path { #path }
 
-„Pfad“ bezieht sich hier auf den letzten Teil der URL, beginnend mit dem ersten `/`.
+"Path" here refers to the last part of the URL starting from the first `/`.
 
-In einer URL wie:
+So, in a URL like:
 
 ```
 https://example.com/items/foo
 ```
 
-... wäre der Pfad folglich:
+...the path would be:
 
 ```
 /items/foo
 ```
 
-/// note | Hinweis
+/// note
 
-Ein „Pfad“ wird häufig auch als „Endpunkt“ oder „Route“ bezeichnet.
+A "path" is also commonly called an "endpoint" or a "route".
 
 ///
 
-Bei der Erstellung einer API ist der „Pfad“ die wichtigste Möglichkeit zur Trennung von „Anliegen“ und „Ressourcen“.
+While building an API, the "path" is the main way to separate "concerns" and "resources".
 
 #### Operation { #operation }
 
-„Operation“ bezieht sich hier auf eine der HTTP-„Methoden“.
+"Operation" here refers to one of the HTTP "methods".
 
-Eine von diesen:
+One of:
 
 * `POST`
 * `GET`
 * `PUT`
 * `DELETE`
 
-... und die etwas Exotischeren:
+...and the more exotic ones:
 
 * `OPTIONS`
 * `HEAD`
 * `PATCH`
 * `TRACE`
 
-Im HTTP-Protokoll können Sie mit jedem Pfad über eine (oder mehrere) dieser „Methoden“ kommunizieren.
+In the HTTP protocol, you can communicate to each path using one (or more) of these "methods".
 
 ---
 
-Bei der Erstellung von APIs verwenden Sie normalerweise diese spezifischen HTTP-Methoden, um eine bestimmte Aktion durchzuführen.
+When building APIs, you normally use these specific HTTP methods to perform a specific action.
 
-Normalerweise verwenden Sie:
+Normally you use:
 
-* `POST`: um Daten zu erzeugen (create).
-* `GET`: um Daten zu lesen (read).
-* `PUT`: um Daten zu aktualisieren (update).
-* `DELETE`: um Daten zu löschen (delete).
+* `POST`: to create data.
+* `GET`: to read data.
+* `PUT`: to update data.
+* `DELETE`: to delete data.
 
-In OpenAPI wird folglich jede dieser HTTP-Methoden als „Operation“ bezeichnet.
+So, in OpenAPI, each of the HTTP methods is called an "operation".
 
-Wir werden sie auch „**Operationen**“ nennen.
+We are going to call them "**operations**" too.
 
-#### Einen *Pfadoperation-Dekorator* definieren { #define-a-path-operation-decorator }
+#### Define a *path operation decorator* { #define-a-path-operation-decorator }
 
 {* ../../docs_src/first_steps/tutorial001.py hl[6] *}
 
-Das `@app.get("/")` sagt **FastAPI**, dass die Funktion direkt darunter für die Bearbeitung von <abbr title="Request – Anfrage: Daten, die der Client zum Server sendet">Requests</abbr> zuständig ist, die an:
+The `@app.get("/")` tells **FastAPI** that the function right below is in charge of handling requests that go to:
 
-* den Pfad `/`
-* unter der Verwendung der <dfn title="eine HTTP-GET-Methode"><code>get</code>-Operation</dfn> gehen
+* the path `/`
+* using a <dfn title="an HTTP GET method"><code>get</code> operation</dfn>
 
 /// note | `@decorator` Info
 
-Diese `@something`-Syntax wird in Python „Dekorator“ genannt.
+That `@something` syntax in Python is called a "decorator".
 
-Sie platzieren ihn über einer Funktion. Wie ein hübscher, dekorativer Hut (daher kommt wohl der Begriff).
+You put it on top of a function. Like a pretty decorative hat (I guess that's where the term came from).
 
-Ein „Dekorator“ nimmt die darunter stehende Funktion und macht etwas damit.
+A "decorator" takes the function below and does something with it.
 
-In unserem Fall teilt dieser Dekorator **FastAPI** mit, dass die folgende Funktion mit dem **Pfad** `/` und der **Operation** `get` zusammenhängt.
+In our case, this decorator tells **FastAPI** that the function below corresponds to the **path** `/` with an **operation** `get`.
 
-Dies ist der „**Pfadoperation-Dekorator**“.
+It is the "**path operation decorator**".
 
 ///
 
-Sie können auch die anderen Operationen verwenden:
+You can also use the other operations:
 
 * `@app.post()`
 * `@app.put()`
 * `@app.delete()`
 
-Und die exotischeren:
+And the more exotic ones:
 
 * `@app.options()`
 * `@app.head()`
 * `@app.patch()`
 * `@app.trace()`
 
-/// tip | Tipp
+/// tip
 
-Es steht Ihnen frei, jede Operation (HTTP-Methode) so zu verwenden, wie Sie es möchten.
+You are free to use each operation (HTTP method) as you wish.
 
-**FastAPI** erzwingt keine bestimmte Bedeutung.
+**FastAPI** doesn't enforce any specific meaning.
 
-Die hier aufgeführten Informationen dienen als Leitfaden und sind nicht verbindlich.
+The information here is presented as a guideline, not a requirement.
 
-Wenn Sie beispielsweise GraphQL verwenden, führen Sie normalerweise alle Aktionen nur mit `POST`-Operationen durch.
+For example, when using GraphQL you normally perform all the actions using only `POST` operations.
 
 ///
 
-### Schritt 4: Die **Pfadoperation-Funktion** definieren { #step-4-define-the-path-operation-function }
+### Step 4: define the **path operation function** { #step-4-define-the-path-operation-function }
 
-Das ist unsere „**Pfadoperation-Funktion**“:
+This is our "**path operation function**":
 
-* **Pfad**: ist `/`.
-* **Operation**: ist `get`.
-* **Funktion**: ist die Funktion direkt unter dem „Dekorator“ (unter `@app.get("/")`).
+* **path**: is `/`.
+* **operation**: is `get`.
+* **function**: is the function below the "decorator" (below `@app.get("/")`).
 
 {* ../../docs_src/first_steps/tutorial001.py hl[7] *}
 
-Dies ist eine Python-Funktion.
+This is a Python function.
 
-Sie wird von **FastAPI** immer dann aufgerufen, wenn sie einen Request an die URL „`/`“ mittels einer `GET`-Operation erhält.
+It will be called by **FastAPI** whenever it receives a request to the URL "`/`" using a `GET` operation.
 
-In diesem Fall handelt es sich um eine `async`-Funktion.
+In this case, it is an `async` function.
 
 ---
 
-Sie könnten sie auch als normale Funktion anstelle von `async def` definieren:
+You could also define it as a normal function instead of `async def`:
 
 {* ../../docs_src/first_steps/tutorial003.py hl[7] *}
 
-/// note | Hinweis
+/// note
 
-Wenn Sie den Unterschied nicht kennen, lesen Sie [Async: *„In Eile?“*](../async.md#in-a-hurry).
+If you don't know the difference, check the [Async: *"In a hurry?"*](../async.md#in-a-hurry).
 
 ///
 
-### Schritt 5: den Inhalt zurückgeben { #step-5-return-the-content }
+### Step 5: return the content { #step-5-return-the-content }
 
 {* ../../docs_src/first_steps/tutorial001.py hl[8] *}
 
-Sie können ein `dict`, eine `list`, einzelne Werte wie `str`, `int`, usw. zurückgeben.
+You can return a `dict`, `list`, singular values as `str`, `int`, etc.
 
-Sie können auch Pydantic-Modelle zurückgeben (dazu später mehr).
+You can also return Pydantic models (you'll see more about that later).
 
-Es gibt viele andere Objekte und Modelle, die automatisch zu JSON konvertiert werden (einschließlich ORMs, usw.). Versuchen Sie, Ihre Lieblingsobjekte zu verwenden. Es ist sehr wahrscheinlich, dass sie bereits unterstützt werden.
+There are many other objects and models that will be automatically converted to JSON (including ORMs, etc). Try using your favorite ones, it's highly probable that they are already supported.
 
-### Schritt 6: Deployen { #step-6-deploy-it }
+### Step 6: Deploy it { #step-6-deploy-it }
 
-Stellen Sie Ihre App in der **[FastAPI Cloud](https://fastapicloud.com)** mit einem Befehl bereit: `fastapi deploy`. 🎉
+Deploy your app to **[FastAPI Cloud](https://fastapicloud.com)** with one command: `fastapi deploy`. 🎉
 
-#### Über FastAPI Cloud { #about-fastapi-cloud }
+#### About FastAPI Cloud { #about-fastapi-cloud }
 
-**[FastAPI Cloud](https://fastapicloud.com)** wird vom selben Autor und Team hinter **FastAPI** entwickelt.
+**[FastAPI Cloud](https://fastapicloud.com)** is built by the same author and team behind **FastAPI**.
 
-Es vereinfacht den Prozess des **Erstellens**, **Deployens** und des **Zugriffs** auf eine API mit minimalem Aufwand.
+It streamlines the process of **building**, **deploying**, and **accessing** an API with minimal effort.
 
-Es bringt die gleiche **Developer-Experience** beim Erstellen von Apps mit FastAPI auch zum **Deployment** in der Cloud. 🎉
+It brings the same **developer experience** of building apps with FastAPI to **deploying** them to the cloud. 🎉
 
-FastAPI Cloud ist der Hauptsponsor und Finanzierer der *FastAPI and friends*-Open-Source-Projekte. ✨
+FastAPI Cloud is the primary sponsor and funding provider for the *FastAPI and friends* open source projects. ✨
 
-#### Zu anderen Cloudanbietern deployen { #deploy-to-other-cloud-providers }
+#### Deploy to other cloud providers { #deploy-to-other-cloud-providers }
 
-FastAPI ist Open Source und basiert auf Standards. Sie können FastAPI-Apps bei jedem Cloudanbieter Ihrer Wahl deployen.
+FastAPI is open source and based on standards. You can deploy FastAPI apps to any cloud provider you choose.
 
-Folgen Sie den Anleitungen Ihres Cloudanbieters, um dort FastAPI-Apps bereitzustellen. 🤓
+Follow your cloud provider's guides to deploy FastAPI apps with them. 🤓
 
-## Zusammenfassung { #recap }
+## Recap { #recap }
 
-* Importieren Sie `FastAPI`.
-* Erstellen Sie eine `app`-Instanz.
-* Schreiben Sie einen **Pfadoperation-Dekorator** unter Verwendung von Dekoratoren wie `@app.get("/")`.
-* Definieren Sie eine **Pfadoperation-Funktion**, zum Beispiel `def root(): ...`.
-* Starten Sie den Entwicklungsserver mit dem Befehl `fastapi dev`.
-* Optional: Ihre App mit `fastapi deploy` deployen.
+* Import `FastAPI`.
+* Create an `app` instance.
+* Write a **path operation decorator** using decorators like `@app.get("/")`.
+* Define a **path operation function**; for example, `def root(): ...`.
+* Run the development server using the command `fastapi dev`.
+* Optionally deploy your app with `fastapi deploy`.

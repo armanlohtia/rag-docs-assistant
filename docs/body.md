@@ -1,41 +1,41 @@
-# Requestbody { #request-body }
+# Request Body { #request-body }
 
-Wenn Sie Daten von einem <abbr title="Client: Eine Software, die sich mit einem Server verbindet.">Client</abbr> (sagen wir, einem Browser) zu Ihrer API senden müssen, senden Sie sie als **Requestbody**.
+When you need to send data from a client (let's say, a browser) to your API, you send it as a **request body**.
 
-Ein <abbr title="Anfragekörper">**Request**body</abbr> sind Daten, die vom Client zu Ihrer API gesendet werden. Ein <abbr title="Antwortkörper">**Response**body</abbr> sind Daten, die Ihre API zum Client sendet.
+A **request** body is data sent by the client to your API. A **response** body is the data your API sends to the client.
 
-Ihre API muss fast immer einen **Response**body senden. Aber Clients müssen nicht unbedingt immer **Requestbodys** senden, manchmal fordern sie nur einen Pfad an, vielleicht mit einigen Query-Parametern, aber senden keinen Body.
+Your API almost always has to send a **response** body. But clients don't necessarily need to send **request bodies** all the time, sometimes they only request a path, maybe with some query parameters, but don't send a body.
 
-Um einen **Request**body zu deklarieren, verwenden Sie [Pydantic](https://pydantic.dev/docs/)-Modelle mit all deren Fähigkeiten und Vorzügen.
+To declare a **request** body, you use [Pydantic](https://pydantic.dev/docs/) models with all their power and benefits.
 
-/// note | Hinweis
+/// note
 
-Um Daten zu senden, sollten Sie eines von: `POST` (meistverwendet), `PUT`, `DELETE` oder `PATCH` verwenden.
+To send data, you should use one of: `POST` (the most common), `PUT`, `DELETE` or `PATCH`.
 
-Das Senden eines Bodys mit einem `GET`-Request hat ein undefiniertes Verhalten in den Spezifikationen, wird aber dennoch von FastAPI unterstützt, nur für sehr komplexe/extreme Anwendungsfälle.
+Sending a body with a `GET` request has an undefined behavior in the specifications, nevertheless, it is supported by FastAPI, only for very complex/extreme use cases.
 
-Da davon abgeraten wird, zeigt die interaktive Dokumentation mit Swagger UI die Dokumentation für den Body nicht an, wenn `GET` verwendet wird, und zwischengeschaltete Proxys unterstützen es möglicherweise nicht.
+As it is discouraged, the interactive docs with Swagger UI won't show the documentation for the body when using `GET`, and proxies in the middle might not support it.
 
 ///
 
-## Pydantics `BaseModel` importieren { #import-pydantics-basemodel }
+## Import Pydantic's `BaseModel` { #import-pydantics-basemodel }
 
-Zuerst müssen Sie `BaseModel` von `pydantic` importieren:
+First, you need to import `BaseModel` from `pydantic`:
 
 {* ../../docs_src/body/tutorial001.py hl[2] *}
 
-## Ihr Datenmodell erstellen { #create-your-data-model }
+## Create your data model { #create-your-data-model }
 
-Dann deklarieren Sie Ihr Datenmodell als eine Klasse, die von `BaseModel` erbt.
+Then you declare your data model as a class that inherits from `BaseModel`.
 
-Verwenden Sie Standard-Python-Typen für alle Attribute:
+Use standard Python types for all the attributes:
 
 {* ../../docs_src/body/tutorial001.py hl[5:9] *}
 
 
-Wie auch bei der Deklaration von Query-Parametern gilt: Wenn ein Modellattribut einen Defaultwert hat, ist das Attribut nicht erforderlich. Andernfalls ist es erforderlich. Verwenden Sie `None`, um es einfach optional zu machen.
+The same as when declaring query parameters, when a model attribute has a default value, it is not required. Otherwise, it is required. Use `None` to make it just optional.
 
-Zum Beispiel deklariert das obige Modell ein JSON „`object`“ (oder Python-<abbr title="Dictionary – Zuordnungstabelle: In anderen Sprachen auch Hash, Map, Objekt, Assoziatives Array genannt">`dict`</abbr>) wie dieses:
+For example, this model above declares a JSON "`object`" (or Python `dict`) like:
 
 ```JSON
 {
@@ -46,7 +46,7 @@ Zum Beispiel deklariert das obige Modell ein JSON „`object`“ (oder Python-<a
 }
 ```
 
-... da `description` und `tax` optional sind (mit `None` als Defaultwert), wäre dieses JSON „`object`“ ebenfalls gültig:
+...as `description` and `tax` are optional (with a default value of `None`), this JSON "`object`" would also be valid:
 
 ```JSON
 {
@@ -55,112 +55,112 @@ Zum Beispiel deklariert das obige Modell ein JSON „`object`“ (oder Python-<a
 }
 ```
 
-## Als Parameter deklarieren { #declare-it-as-a-parameter }
+## Declare it as a parameter { #declare-it-as-a-parameter }
 
-Um es zu Ihrer *Pfadoperation* hinzuzufügen, deklarieren Sie es auf die gleiche Weise, wie Sie Pfad- und Query-Parameter deklariert haben:
+To add it to your *path operation*, declare it the same way you declared path and query parameters:
 
 {* ../../docs_src/body/tutorial001.py hl[16] *}
 
-... und deklarieren Sie dessen Typ als das Modell, welches Sie erstellt haben, `Item`.
+...and declare its type as the model you created, `Item`.
 
-## Resultate { #results }
+## Results { #results }
 
-Mit nur dieser Python-Typdeklaration wird **FastAPI**:
+With just that Python type declaration, **FastAPI** will:
 
-* Den Requestbody als JSON lesen.
-* Die entsprechenden Typen konvertieren (falls nötig).
-* Diese Daten validieren.
-    * Wenn die Daten ungültig sind, wird ein klar lesbarer Fehler zurückgegeben, der genau anzeigt, wo und was die inkorrekten Daten sind.
-* Ihnen die erhaltenen Daten im Parameter `item` übergeben.
-    * Da Sie ihn in der Funktion als vom Typ `Item` deklariert haben, erhalten Sie auch die volle Unterstützung des Editors (Autovervollständigung, usw.) für alle Attribute und deren Typen.
-* [JSON Schema](https://json-schema.org)-Definitionen für Ihr Modell generieren, die Sie auch überall sonst verwenden können, wenn es für Ihr Projekt Sinn macht.
-* Diese Schemas werden Teil des generierten OpenAPI-Schemas und werden von den <abbr title="User Interfaces - Benutzeroberflächen">UIs</abbr> der automatischen Dokumentation genutzt.
+* Read the body of the request as JSON.
+* Convert the corresponding types (if needed).
+* Validate the data.
+    * If the data is invalid, it will return a nice and clear error, indicating exactly where and what was the incorrect data.
+* Give you the received data in the parameter `item`.
+    * As you declared it in the function to be of type `Item`, you will also have all the editor support (completion, etc) for all of the attributes and their types.
+* Generate [JSON Schema](https://json-schema.org) definitions for your model, you can also use them anywhere else you like if it makes sense for your project.
+* Those schemas will be part of the generated OpenAPI schema, and used by the automatic documentation <abbr title="User Interfaces">UIs</abbr>.
 
-## Automatische Dokumentation { #automatic-docs }
+## Automatic docs { #automatic-docs }
 
-Die JSON-Schemas Ihrer Modelle werden Teil Ihres OpenAPI-generierten Schemas und in der interaktiven API-Dokumentation angezeigt:
+The JSON Schemas of your models will be part of your OpenAPI generated schema, and will be shown in the interactive API docs:
 
 <img src="/img/tutorial/body/image01.png">
 
-Und werden auch in der API-Dokumentation innerhalb jeder *Pfadoperation*, die sie benötigt, verwendet:
+And will also be used in the API docs inside each *path operation* that needs them:
 
 <img src="/img/tutorial/body/image02.png">
 
-## Editor-Unterstützung { #editor-support }
+## Editor support { #editor-support }
 
-In Ihrem Editor erhalten Sie innerhalb Ihrer Funktion Typhinweise und Code-Vervollständigung überall (was nicht der Fall wäre, wenn Sie ein `dict` anstelle eines Pydantic-Modells erhalten hätten):
+In your editor, inside your function you will get type hints and completion everywhere (this wouldn't happen if you received a `dict` instead of a Pydantic model):
 
 <img src="/img/tutorial/body/image03.png">
 
-Sie bekommen auch Fehlermeldungen für inkorrekte Typoperationen:
+You also get error checks for incorrect type operations:
 
 <img src="/img/tutorial/body/image04.png">
 
-Das ist nicht zufällig so, das ganze Framework wurde um dieses Design herum aufgebaut.
+This is not by chance, the whole framework was built around that design.
 
-Und es wurde in der Designphase gründlich getestet, bevor irgendeine Implementierung stattfand, um sicherzustellen, dass es mit allen Editoren funktioniert.
+And it was thoroughly tested at the design phase, before any implementation, to ensure it would work with all the editors.
 
-Es gab sogar einige Änderungen an Pydantic selbst, um dies zu unterstützen.
+There were even some changes to Pydantic itself to support this.
 
-Die vorherigen Screenshots wurden mit [Visual Studio Code](https://code.visualstudio.com) aufgenommen.
+The previous screenshots were taken with [Visual Studio Code](https://code.visualstudio.com).
 
-Aber Sie würden die gleiche Editor-Unterstützung in [PyCharm](https://www.jetbrains.com/pycharm/) und den meisten anderen Python-Editoren erhalten:
+But you would get the same editor support with [PyCharm](https://www.jetbrains.com/pycharm/) and most of the other Python editors:
 
 <img src="/img/tutorial/body/image05.png">
 
-/// tip | Tipp
+/// tip
 
-Wenn Sie [PyCharm](https://www.jetbrains.com/pycharm/) als Ihren Editor verwenden, können Sie das [Pydantic PyCharm Plugin](https://github.com/koxudaxi/pydantic-pycharm-plugin/) verwenden.
+If you use [PyCharm](https://www.jetbrains.com/pycharm/) as your editor, you can use the [Pydantic PyCharm Plugin](https://github.com/koxudaxi/pydantic-pycharm-plugin/).
 
-Es verbessert die Editor-Unterstützung für Pydantic-Modelle, mit:
+It improves editor support for Pydantic models, with:
 
-* Code-Vervollständigung
-* Typüberprüfungen
-* Refaktorisierung
-* Suche
-* Inspektionen
+* auto-completion
+* type checks
+* refactoring
+* searching
+* inspections
 
 ///
 
-## Das Modell verwenden { #use-the-model }
+## Use the model { #use-the-model }
 
-Innerhalb der Funktion können Sie alle Attribute des Modellobjekts direkt verwenden:
+Inside of the function, you can access all the attributes of the model object directly:
 
 {* ../../docs_src/body/tutorial002.py *}
 
-## Requestbody + Pfad-Parameter { #request-body-path-parameters }
+## Request body + path parameters { #request-body-path-parameters }
 
-Sie können Pfad-Parameter und den Requestbody gleichzeitig deklarieren.
+You can declare path parameters and request body at the same time.
 
-**FastAPI** erkennt, dass Funktionsparameter, die mit Pfad-Parametern übereinstimmen, **vom Pfad genommen** werden sollen, und dass Funktionsparameter, welche Pydantic-Modelle sind, **vom Requestbody genommen** werden sollen.
+**FastAPI** will recognize that the function parameters that match path parameters should be **taken from the path**, and that function parameters that are declared to be Pydantic models should be **taken from the request body**.
 
 {* ../../docs_src/body/tutorial003.py hl[15:16] *}
 
 
-## Requestbody + Pfad- + Query-Parameter { #request-body-path-query-parameters }
+## Request body + path + query parameters { #request-body-path-query-parameters }
 
-Sie können auch zur gleichen Zeit **Body-**, **Pfad-** und **Query-Parameter** deklarieren.
+You can also declare **body**, **path** and **query** parameters, all at the same time.
 
-**FastAPI** wird jeden von ihnen korrekt erkennen und die Daten vom richtigen Ort holen.
+**FastAPI** will recognize each of them and take the data from the correct place.
 
 {* ../../docs_src/body/tutorial004.py hl[16] *}
 
-Die Funktionsparameter werden wie folgt erkannt:
+The function parameters will be recognized as follows:
 
-* Wenn der Parameter auch im **Pfad** deklariert wurde, wird er als Pfad-Parameter verwendet.
-* Wenn der Parameter ein **einfacher Typ** ist (wie `int`, `float`, `str`, `bool`, usw.), wird er als **Query**-Parameter interpretiert.
-* Wenn der Parameter vom Typ eines **Pydantic-Modells** ist, wird er als Request**body** interpretiert.
+* If the parameter is also declared in the **path**, it will be used as a path parameter.
+* If the parameter is of a **singular type** (like `int`, `float`, `str`, `bool`, etc) it will be interpreted as a **query** parameter.
+* If the parameter is declared to be of the type of a **Pydantic model**, it will be interpreted as a request **body**.
 
-/// note | Hinweis
+/// note
 
-FastAPI weiß, dass der Wert von `q` nicht erforderlich ist, aufgrund des Defaultwertes `= None`.
+FastAPI will know that the value of `q` is not required because of the default value `= None`.
 
-Das `str | None` wird von FastAPI nicht verwendet, um zu bestimmen, dass der Wert nicht erforderlich ist. FastAPI weiß, dass er nicht erforderlich ist, weil er einen Defaultwert von `= None` hat.
+The `str | None` is not used by FastAPI to determine that the value is not required, it will know it's not required because it has a default value of `= None`.
 
-Das Hinzufügen der Typannotationen ermöglicht jedoch Ihrem Editor, Ihnen eine bessere Unterstützung zu bieten und Fehler zu erkennen.
+But adding the type annotations will allow your editor to give you better support and detect errors.
 
 ///
 
-## Ohne Pydantic { #without-pydantic }
+## Without Pydantic { #without-pydantic }
 
-Wenn Sie keine Pydantic-Modelle verwenden möchten, können Sie auch **Body**-Parameter verwenden. Siehe die Dokumentation unter [Body – Mehrere Parameter: Einfache Werte im Body](body-multiple-params.md#singular-values-in-body).
+If you don't want to use Pydantic models, you can also use **Body** parameters. See the docs for [Body - Multiple Parameters: Singular values in body](body-multiple-params.md#singular-values-in-body).

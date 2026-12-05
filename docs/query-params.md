@@ -1,150 +1,150 @@
-# Query-Parameter { #query-parameters }
+# Query Parameters { #query-parameters }
 
-Wenn Sie in Ihrer Funktion andere Parameter deklarieren, die nicht Teil der Pfad-Parameter sind, dann werden diese automatisch als „Query“-Parameter interpretiert.
+When you declare other function parameters that are not part of the path parameters, they are automatically interpreted as "query" parameters.
 
 {* ../../docs_src/query_params/tutorial001.py hl[9] *}
 
-Die <abbr title="Abfrage">Query</abbr> ist die Menge von Schlüssel-Wert-Paaren, die nach dem `?` in einer URL folgen und durch `&`-Zeichen getrennt sind.
+The query is the set of key-value pairs that go after the `?` in a URL, separated by `&` characters.
 
-Zum Beispiel sind in der URL:
+For example, in the URL:
 
 ```
 http://127.0.0.1:8000/items/?skip=0&limit=10
 ```
 
-... die Query-Parameter:
+...the query parameters are:
 
-* `skip`: mit dem Wert `0`
-* `limit`: mit dem Wert `10`
+* `skip`: with a value of `0`
+* `limit`: with a value of `10`
 
-Da sie Teil der URL sind, sind sie „naturgemäß“ Strings.
+As they are part of the URL, they are "naturally" strings.
 
-Aber wenn Sie sie mit Python-Typen deklarieren (im obigen Beispiel als `int`), werden sie zu diesem Typ konvertiert und gegen diesen validiert.
+But when you declare them with Python types (in the example above, as `int`), they are converted to that type and validated against it.
 
-Die gleichen Prozesse, die für Pfad-Parameter gelten, werden auch auf Query-Parameter angewendet:
+All the same processes that apply to path parameters also apply to query parameters:
 
-* Editor-Unterstützung (natürlich)
-* Daten-<dfn title="Konvertieren des Strings, der von einem HTTP-Request kommt, in Python-Daten">„Parsen“</dfn>
-* Datenvalidierung
-* Automatische Dokumentation
+* Editor support (obviously)
+* Data <dfn title="converting the string that comes from an HTTP request into Python data">"parsing"</dfn>
+* Data validation
+* Automatic documentation
 
-## Defaultwerte { #defaults }
+## Defaults { #defaults }
 
-Da Query-Parameter kein fester Teil eines Pfades sind, können sie optional sein und Defaultwerte haben.
+As query parameters are not a fixed part of a path, they can be optional and can have default values.
 
-Im obigen Beispiel haben sie die Defaultwerte `skip=0` und `limit=10`.
+In the example above they have default values of `skip=0` and `limit=10`.
 
-Wenn Sie also zur URL:
+So, going to the URL:
 
 ```
 http://127.0.0.1:8000/items/
 ```
 
-gehen, so ist das das gleiche wie die URL:
+would be the same as going to:
 
 ```
 http://127.0.0.1:8000/items/?skip=0&limit=10
 ```
 
-Aber wenn Sie zum Beispiel zu:
+But if you go to, for example:
 
 ```
 http://127.0.0.1:8000/items/?skip=20
 ```
 
-gehen, werden die Parameterwerte Ihrer Funktion sein:
+The parameter values in your function will be:
 
-* `skip=20`: da Sie das in der URL gesetzt haben
-* `limit=10`: weil das der Defaultwert ist
+* `skip=20`: because you set it in the URL
+* `limit=10`: because that was the default value
 
-## Optionale Parameter { #optional-parameters }
+## Optional parameters { #optional-parameters }
 
-Auf die gleiche Weise können Sie optionale Query-Parameter deklarieren, indem Sie deren Defaultwert auf `None` setzen:
+The same way, you can declare optional query parameters, by setting their default to `None`:
 
 {* ../../docs_src/query_params/tutorial002.py hl[7] *}
 
-In diesem Fall wird der Funktionsparameter `q` optional und standardmäßig `None` sein.
+In this case, the function parameter `q` will be optional, and will be `None` by default.
 
-/// tip | Tipp
+/// tip
 
-Beachten Sie auch, dass **FastAPI** intelligent genug ist, um zu erkennen, dass der Pfad-Parameter `item_id` ein Pfad-Parameter ist und `q` keiner, daher muss letzteres ein Query-Parameter sein.
+Also notice that **FastAPI** is smart enough to notice that the path parameter `item_id` is a path parameter and `q` is not, so, it's a query parameter.
 
 ///
 
-## Typkonvertierung von Query-Parametern { #query-parameter-type-conversion }
+## Query parameter type conversion { #query-parameter-type-conversion }
 
-Sie können auch `bool`-Typen deklarieren, und sie werden konvertiert:
+You can also declare `bool` types, and they will be converted:
 
 {* ../../docs_src/query_params/tutorial003.py hl[7] *}
 
-Wenn Sie in diesem Fall zu:
+In this case, if you go to:
 
 ```
 http://127.0.0.1:8000/items/foo?short=1
 ```
 
-oder
+or
 
 ```
 http://127.0.0.1:8000/items/foo?short=True
 ```
 
-oder
+or
 
 ```
 http://127.0.0.1:8000/items/foo?short=true
 ```
 
-oder
+or
 
 ```
 http://127.0.0.1:8000/items/foo?short=on
 ```
 
-oder
+or
 
 ```
 http://127.0.0.1:8000/items/foo?short=yes
 ```
 
-gehen, oder zu irgendeiner anderen Variante der Groß-/Kleinschreibung (Alles groß, Anfangsbuchstabe groß, usw.), dann wird Ihre Funktion den Parameter `short` mit dem `bool`-Wert `True` sehen.
+or any other case variation (uppercase, first letter in uppercase, etc), your function will see the parameter `short` with a `bool` value of `True`.
 
-Werte wie `0`, `false`, `off` und `no` (einschließlich Varianten der Groß-/Kleinschreibung) werden zu `False` konvertiert.
+Values such as `0`, `false`, `off`, and `no` (including case variations) are converted to `False`.
 
-Wenn `short` weggelassen wird, verwendet **FastAPI** dessen Defaultwert, der in diesem Beispiel `False` ist.
+If `short` is omitted, **FastAPI** uses its default value, which is `False` in this example.
 
-Ein leerer Wert (`?short=`) oder ein nicht erkannter Wert (zum Beispiel `?short=maybe`) führt zu einem `422`-Validierungsfehler.
+An empty value (`?short=`) or an unrecognized value (for example, `?short=maybe`) produces a `422` validation error.
 
 
-## Mehrere Pfad- und Query-Parameter { #multiple-path-and-query-parameters }
+## Multiple path and query parameters { #multiple-path-and-query-parameters }
 
-Sie können mehrere Pfad-Parameter und Query-Parameter gleichzeitig deklarieren, **FastAPI** weiß, welches welcher ist.
+You can declare multiple path parameters and query parameters at the same time, **FastAPI** knows which is which.
 
-Und Sie müssen sie auch nicht in einer spezifischen Reihenfolge deklarieren.
+And you don't have to declare them in any specific order.
 
-Parameter werden anhand ihres Namens erkannt:
+They will be detected by name:
 
 {* ../../docs_src/query_params/tutorial004.py hl[6,8] *}
 
-## Erforderliche Query-Parameter { #required-query-parameters }
+## Required query parameters { #required-query-parameters }
 
-Wenn Sie einen Defaultwert für Nicht-Pfad-Parameter deklarieren (bis jetzt haben wir nur Query-Parameter gesehen), dann ist der Parameter nicht erforderlich.
+When you declare a default value for non-path parameters (for now, we have only seen query parameters), then it is not required.
 
-Wenn Sie keinen spezifischen Wert haben wollen, sondern der Parameter einfach optional sein soll, dann setzen Sie den Defaultwert auf `None`.
+If you don't want to add a specific value but just make it optional, set the default as `None`.
 
-Aber wenn Sie wollen, dass ein Query-Parameter erforderlich ist, vergeben Sie einfach keinen Defaultwert:
+But when you want to make a query parameter required, you can just not declare any default value:
 
 {* ../../docs_src/query_params/tutorial005.py hl[6:7] *}
 
-Hier ist der Query-Parameter `needy` ein erforderlicher Query-Parameter vom Typ `str`.
+Here the query parameter `needy` is a required query parameter of type `str`.
 
-Wenn Sie in Ihrem Browser eine URL wie:
+If you open in your browser a URL like:
 
 ```
 http://127.0.0.1:8000/items/foo-item
 ```
 
-... öffnen, ohne den erforderlichen Parameter `needy` hinzuzufügen, dann erhalten Sie einen Fehler wie den folgenden:
+...without adding the required parameter `needy`, you will see an error like:
 
 ```JSON
 {
@@ -162,13 +162,13 @@ http://127.0.0.1:8000/items/foo-item
 }
 ```
 
-Da `needy` ein erforderlicher Parameter ist, müssen Sie ihn in der URL setzen:
+As `needy` is a required parameter, you would need to set it in the URL:
 
 ```
 http://127.0.0.1:8000/items/foo-item?needy=sooooneedy
 ```
 
-... das funktioniert:
+...this would work:
 
 ```JSON
 {
@@ -177,18 +177,18 @@ http://127.0.0.1:8000/items/foo-item?needy=sooooneedy
 }
 ```
 
-Und natürlich können Sie einige Parameter als erforderlich, einige mit Defaultwert, und einige als vollständig optional definieren:
+And of course, you can define some parameters as required, some as having a default value, and some entirely optional:
 
 {* ../../docs_src/query_params/tutorial006.py hl[8] *}
 
-In diesem Fall gibt es 3 Query-Parameter:
+In this case, there are 3 query parameters:
 
-* `needy`, ein erforderlicher `str`.
-* `skip`, ein `int` mit einem Defaultwert `0`.
-* `limit`, ein optionales `int`.
+* `needy`, a required `str`.
+* `skip`, an `int` with a default value of `0`.
+* `limit`, an optional `int`.
 
-/// tip | Tipp
+/// tip
 
-Sie können auch `Enum`s verwenden, auf die gleiche Weise wie mit [Pfad-Parametern](path-params.md#predefined-values).
+You could also use `Enum`s the same way as with [Path Parameters](path-params.md#predefined-values).
 
 ///

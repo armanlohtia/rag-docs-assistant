@@ -1,50 +1,50 @@
-# Pfad-Parameter { #path-parameters }
+# Path Parameters { #path-parameters }
 
-Sie können Pfad-„Parameter“ oder -„Variablen“ mit der gleichen Syntax deklarieren, welche in Python-<abbr title="Formatstring – Formatierter String: Der String enthält Ausdrücke, die mit geschweiften Klammern umschlossen sind. Solche Stellen werden durch den Wert des Ausdrucks ersetzt">Formatstrings</abbr> verwendet wird:
+You can declare path "parameters" or "variables" with the same syntax used by Python format strings:
 
 {* ../../docs_src/path_params/tutorial001.py hl[6:7] *}
 
-Der Wert des Pfad-Parameters `item_id` wird Ihrer Funktion als das Argument `item_id` übergeben.
+The value of the path parameter `item_id` will be passed to your function as the argument `item_id`.
 
-Wenn Sie also dieses Beispiel ausführen und auf [http://127.0.0.1:8000/items/foo](http://127.0.0.1:8000/items/foo) gehen, sehen Sie als <abbr title="Response – Antwort: Daten, die der Server zum anfragenden Client zurücksendet">Response</abbr>:
+So, if you run this example and go to [http://127.0.0.1:8000/items/foo](http://127.0.0.1:8000/items/foo), you will see a response of:
 
 ```JSON
 {"item_id":"foo"}
 ```
 
-## Pfad-Parameter mit Typen { #path-parameters-with-types }
+## Path parameters with types { #path-parameters-with-types }
 
-Sie können den Typ eines Pfad-Parameters in der Funktion deklarieren, mit Standard-Python-Typannotationen:
+You can declare the type of a path parameter in the function, using standard Python type annotations:
 
 {* ../../docs_src/path_params/tutorial002.py hl[7] *}
 
-In diesem Fall wird `item_id` als `int` deklariert.
+In this case, `item_id` is declared to be an `int`.
 
-/// tip | Tipp
+/// tip
 
-Dadurch erhalten Sie Editor-Unterstützung innerhalb Ihrer Funktion, mit Fehlerprüfungen, Codevervollständigung, usw.
+This will give you editor support inside of your function, with error checks, completion, etc.
 
 ///
 
-## Daten-<dfn title="auch bekannt als: Serialisierung, Parsen, Marshalling">Konversion</dfn> { #data-conversion }
+## Data <dfn title="also known as: serialization, parsing, marshalling">conversion</dfn> { #data-conversion }
 
-Wenn Sie dieses Beispiel ausführen und Ihren Browser unter [http://127.0.0.1:8000/items/3](http://127.0.0.1:8000/items/3) öffnen, sehen Sie als Response:
+If you run this example and open your browser at [http://127.0.0.1:8000/items/3](http://127.0.0.1:8000/items/3), you will see a response of:
 
 ```JSON
 {"item_id":3}
 ```
 
-/// tip | Tipp
+/// tip
 
-Beachten Sie, dass der Wert, den Ihre Funktion erhalten (und zurückgegeben) hat, `3` ist, als Python-`int`, nicht als String `"3"`.
+Notice that the value your function received (and returned) is `3`, as a Python `int`, not a string `"3"`.
 
-Sprich, mit dieser Typdeklaration bietet **FastAPI** Ihnen automatisches Request-<dfn title="Den String, der von einem HTTP-Request kommt, in Python-Daten konvertieren">„Parsing“</dfn>.
+So, with that type declaration, **FastAPI** gives you automatic request <dfn title="converting the string that comes from an HTTP request into Python data">"parsing"</dfn>.
 
 ///
 
-## Datenvalidierung { #data-validation }
+## Data validation { #data-validation }
 
-Wenn Sie aber im Browser [http://127.0.0.1:8000/items/foo](http://127.0.0.1:8000/items/foo) besuchen, erhalten Sie eine hübsche HTTP-Fehlermeldung:
+But if you go to the browser at [http://127.0.0.1:8000/items/foo](http://127.0.0.1:8000/items/foo), you will see a nice HTTP error of:
 
 ```JSON
 {
@@ -62,135 +62,135 @@ Wenn Sie aber im Browser [http://127.0.0.1:8000/items/foo](http://127.0.0.1:8000
 }
 ```
 
-denn der Pfad-Parameter `item_id` hatte den Wert `"foo"`, was kein `int` ist.
+because the path parameter `item_id` had a value of `"foo"`, which is not an `int`.
 
-Die gleiche Fehlermeldung würde angezeigt werden, wenn Sie ein `float` statt eines `int`s übergeben würden, wie etwa in: [http://127.0.0.1:8000/items/4.2](http://127.0.0.1:8000/items/4.2)
+The same error would appear if you provided a `float` instead of an `int`, as in: [http://127.0.0.1:8000/items/4.2](http://127.0.0.1:8000/items/4.2)
 
-/// tip | Tipp
+/// tip
 
-Sprich, mit der gleichen Python-Typdeklaration gibt Ihnen **FastAPI** Datenvalidierung.
+So, with the same Python type declaration, **FastAPI** gives you data validation.
 
-Beachten Sie, dass die Fehlermeldung auch direkt die Stelle anzeigt, wo die Validierung nicht erfolgreich war.
+Notice that the error also clearly states exactly the point where the validation didn't pass.
 
-Das ist unglaublich hilfreich, wenn Sie Code entwickeln und debuggen, welcher mit Ihrer API interagiert.
+This is incredibly helpful while developing and debugging code that interacts with your API.
 
 ///
 
-## Dokumentation { #documentation }
+## Documentation { #documentation }
 
-Und wenn Sie die Seite [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) in Ihrem Browser öffnen, sehen Sie eine automatische, interaktive API-Dokumentation wie:
+And when you open your browser at [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs), you will see an automatic, interactive, API documentation like:
 
 <img src="/img/tutorial/path-params/image01.png">
 
-/// tip | Tipp
+/// tip
 
-Wiederum, nur mit dieser gleichen Python-Typdeklaration gibt Ihnen **FastAPI** eine automatische, interaktive Dokumentation (integriert Swagger UI).
+Again, just with that same Python type declaration, **FastAPI** gives you automatic, interactive documentation (integrating Swagger UI).
 
-Beachten Sie, dass der Pfad-Parameter dort als Ganzzahl deklariert ist.
+Notice that the path parameter is declared to be an integer.
 
 ///
 
-## Standardbasierte Vorteile, alternative Dokumentation { #standards-based-benefits-alternative-documentation }
+## Standards-based benefits, alternative documentation { #standards-based-benefits-alternative-documentation }
 
-Und weil das generierte Schema vom [OpenAPI](https://github.com/OAI/OpenAPI-Specification/blob/main/versions/3.1.0.md)-Standard kommt, gibt es viele kompatible Tools.
+And because the generated schema is from the [OpenAPI](https://github.com/OAI/OpenAPI-Specification/blob/main/versions/3.1.0.md) standard, there are many compatible tools.
 
-Aus diesem Grund bietet **FastAPI** selbst eine alternative API-Dokumentation (verwendet ReDoc), welche Sie unter [http://127.0.0.1:8000/redoc](http://127.0.0.1:8000/redoc) einsehen können:
+Because of this, **FastAPI** itself provides an alternative API documentation (using ReDoc), which you can access at [http://127.0.0.1:8000/redoc](http://127.0.0.1:8000/redoc):
 
 <img src="/img/tutorial/path-params/image02.png">
 
-Auf die gleiche Weise gibt es viele kompatible Tools. Inklusive Codegenerierungstools für viele Sprachen.
+The same way, there are many compatible tools. Including code generation tools for many languages.
 
 ## Pydantic { #pydantic }
 
-Die ganze Datenvalidierung wird hinter den Kulissen von [Pydantic](https://pydantic.dev/docs/) durchgeführt, Sie profitieren also von dessen Vorteilen. Und Sie wissen, dass Sie in guten Händen sind.
+All the data validation is performed under the hood by [Pydantic](https://pydantic.dev/docs/), so you get all the benefits from it. And you know you are in good hands.
 
-Sie können die gleichen Typdeklarationen auch mit `str`, `float`, `bool` und vielen anderen komplexen Datentypen verwenden.
+You can use the same type declarations with `str`, `float`, `bool` and many other complex data types.
 
-Mehrere davon werden in den nächsten Kapiteln des Tutorials erkundet.
+Several of these are explored in the next chapters of the tutorial.
 
-## Die Reihenfolge ist wichtig { #order-matters }
+## Order matters { #order-matters }
 
-Wenn Sie *Pfadoperationen* erstellen, haben Sie manchmal Situationen, in denen Sie einen fixen Pfad haben.
+When creating *path operations*, you can find situations where you have a fixed path.
 
-Etwa `/users/me`, sagen wir, um Daten über den aktuellen Benutzer zu erhalten.
+Like `/users/me`, let's say that it's to get data about the current user.
 
-Und Sie können auch einen Pfad `/users/{user_id}` haben, um Daten über einen spezifischen Benutzer mittels irgendeiner Benutzer-ID zu erhalten.
+And then you can also have a path `/users/{user_id}` to get data about a specific user by some user ID.
 
-Weil *Pfadoperationen* in ihrer Reihenfolge ausgewertet werden, müssen Sie sicherstellen, dass der Pfad für `/users/me` vor dem für `/users/{user_id}` deklariert wurde:
+Because *path operations* are evaluated in order, you need to make sure that the path for `/users/me` is declared before the one for `/users/{user_id}`:
 
 {* ../../docs_src/path_params/tutorial003.py hl[6,11] *}
 
-Ansonsten würde der Pfad für `/users/{user_id}` auch auf `/users/me` passen und „denken“, dass er einen Parameter `user_id` mit dem Wert `"me"` erhält.
+Otherwise, the path for `/users/{user_id}` would match also for `/users/me`, "thinking" that it's receiving a parameter `user_id` with a value of `"me"`.
 
-Ebenso können Sie eine Pfadoperation nicht erneut definieren:
+Similarly, you cannot redefine a path operation:
 
 {* ../../docs_src/path_params/tutorial003b.py hl[6,11] *}
 
-Die erste Definition wird immer verwendet werden, da ihr Pfad zuerst übereinstimmt.
+The first one will always be used since the path matches first.
 
-## Vordefinierte Werte { #predefined-values }
+## Predefined values { #predefined-values }
 
-Wenn Sie eine *Pfadoperation* haben, welche einen *Pfad-Parameter* erhält, aber Sie wollen, dass die möglichen gültigen *Pfad-Parameter*-Werte vordefiniert sind, können Sie ein Standard-Python-<abbr title="Enumeration">`Enum`</abbr> verwenden.
+If you have a *path operation* that receives a *path parameter*, but you want the possible valid *path parameter* values to be predefined, you can use a standard Python <abbr title="Enumeration">`Enum`</abbr>.
 
-### Eine `Enum`-Klasse erstellen { #create-an-enum-class }
+### Create an `Enum` class { #create-an-enum-class }
 
-Importieren Sie `StrEnum` und erstellen Sie eine Unterklasse, die davon erbt.
+Import `StrEnum` and create a subclass that inherits from it.
 
-`StrEnum`-Member sind auch Strings, sodass die API-Dokumentation weiß, dass die Werte vom Typ `string` sein müssen, und sie korrekt rendert.
+`StrEnum` members are also strings, so the API docs will know that the values must be of type `string` and will render them correctly.
 
-Erstellen Sie dann Klassen-Attribute mit festgelegten Werten, welche die verfügbaren gültigen Werte sein werden:
+Then create class attributes with fixed values, which will be the available valid values:
 
 {* ../../docs_src/path_params/tutorial005.py hl[1,6:9] *}
 
-/// tip | Tipp
+/// tip
 
-Falls Sie sich fragen: „AlexNet“, „ResNet“ und „LeNet“ sind nur Namen von <dfn title="Genauer gesagt: Deep-Learning-Modellarchitekturen">Modellen</dfn> für maschinelles Lernen.
+If you are wondering, "AlexNet", "ResNet", and "LeNet" are just names of Machine Learning <dfn title="Technically, Deep Learning model architectures">models</dfn>.
 
 ///
 
-### Einen *Pfad-Parameter* deklarieren { #declare-a-path-parameter }
+### Declare a *path parameter* { #declare-a-path-parameter }
 
-Dann erstellen Sie einen *Pfad-Parameter* mit einer Typannotation, welche die von Ihnen erstellte Enum-Klasse (`ModelName`) verwendet:
+Then create a *path parameter* with a type annotation using the enum class you created (`ModelName`):
 
 {* ../../docs_src/path_params/tutorial005.py hl[16] *}
 
-### Die Dokumentation testen { #check-the-docs }
+### Check the docs { #check-the-docs }
 
-Weil die verfügbaren Werte für den *Pfad-Parameter* nun vordefiniert sind, kann die interaktive Dokumentation diese hübsch anzeigen:
+Because the available values for the *path parameter* are predefined, the interactive docs can show them nicely:
 
 <img src="/img/tutorial/path-params/image03.png">
 
-### Mit Python-*Enumerationen* arbeiten { #working-with-python-enumerations }
+### Working with Python *enumerations* { #working-with-python-enumerations }
 
-Der Wert des *Pfad-Parameters* wird ein *<abbr title="Member – Mitglied: Einer der möglichen Werte einer Enumeration">Member</abbr> einer Enumeration* sein.
+The value of the *path parameter* will be an *enumeration member*.
 
-#### *Enumeration-Member* vergleichen { #compare-enumeration-members }
+#### Compare *enumeration members* { #compare-enumeration-members }
 
-Sie können ihn mit dem *Enumeration-Member* in Ihrem erstellten Enum `ModelName` vergleichen:
+You can compare it with the *enumeration member* in your created enum `ModelName`:
 
 {* ../../docs_src/path_params/tutorial005.py hl[17] *}
 
-#### *Enumerations-Wert* erhalten { #get-the-enumeration-value }
+#### Get the *enumeration value* { #get-the-enumeration-value }
 
-Den tatsächlichen Wert (in diesem Fall ein `str`) erhalten Sie mittels `model_name.value`, oder generell, `your_enum_member.value`:
+You can get the actual value (a `str` in this case) using `model_name.value`, or in general, `your_enum_member.value`:
 
 {* ../../docs_src/path_params/tutorial005.py hl[20] *}
 
-/// tip | Tipp
+/// tip
 
-Sie können den Wert `"lenet"` außerdem mittels `ModelName.lenet.value` abrufen.
+You could also access the value `"lenet"` with `ModelName.lenet.value`.
 
 ///
 
-#### *Enumeration-Member* zurückgeben { #return-enumeration-members }
+#### Return *enumeration members* { #return-enumeration-members }
 
-Sie können *Enum-Member* von Ihrer *Pfadoperation* zurückgeben, sogar verschachtelt in einem JSON-Body (z. B. als `dict`).
+You can return *enum members* from your *path operation*, even nested in a JSON body (e.g. a `dict`).
 
-Diese werden zu ihren entsprechenden Werten konvertiert (in diesem Fall Strings), bevor sie an den Client zurückgegeben werden:
+They will be converted to their corresponding values (strings in this case) before returning them to the client:
 
 {* ../../docs_src/path_params/tutorial005.py hl[18,21,23] *}
 
-In Ihrem Client erhalten Sie eine JSON-Response wie:
+In your client you will get a JSON response like:
 
 ```JSON
 {
@@ -199,53 +199,53 @@ In Ihrem Client erhalten Sie eine JSON-Response wie:
 }
 ```
 
-## Pfad-Parameter, die Pfade enthalten { #path-parameters-containing-paths }
+## Path parameters containing paths { #path-parameters-containing-paths }
 
-Angenommen, Sie haben eine *Pfadoperation* mit einem Pfad `/files/{file_path}`.
+Let's say you have a *path operation* with a path `/files/{file_path}`.
 
-Aber `file_path` soll selbst einen *Pfad* enthalten, etwa `home/johndoe/myfile.txt`.
+But you need `file_path` itself to contain a *path*, like `home/johndoe/myfile.txt`.
 
-Sprich, die URL für diese Datei wäre etwas wie: `/files/home/johndoe/myfile.txt`.
+So, the URL for that file would be something like: `/files/home/johndoe/myfile.txt`.
 
-### OpenAPI-Unterstützung { #openapi-support }
+### OpenAPI support { #openapi-support }
 
-OpenAPI bietet nicht die Möglichkeit, zu deklarieren, dass ein *Pfad-Parameter* in sich einen *Pfad* enthalten kann, da das zu Szenarios führen könnte, die schwierig zu testen und zu definieren sind.
+OpenAPI doesn't support a way to declare a *path parameter* to contain a *path* inside, as that could lead to scenarios that are difficult to test and define.
 
-Trotzdem können Sie das in **FastAPI** tun, indem Sie eines der internen Tools von Starlette verwenden.
+Nevertheless, you can still do it in **FastAPI**, using one of the internal tools from Starlette.
 
-Die Dokumentation würde weiterhin funktionieren, allerdings ohne irgendeine Dokumentation hinzuzufügen, die besagt, dass der Parameter einen Pfad enthalten sollte.
+And the docs would still work, although not adding any documentation telling that the parameter should contain a path.
 
-### Pfad-Konverter { #path-convertor }
+### Path convertor { #path-convertor }
 
-Mittels einer Option direkt von Starlette können Sie einen *Pfad-Parameter* deklarieren, der einen *Pfad* enthält, indem Sie eine URL wie folgt definieren:
+Using an option directly from Starlette you can declare a *path parameter* containing a *path* using a URL like:
 
 ```
 /files/{file_path:path}
 ```
 
-In diesem Fall ist der Name des Parameters `file_path`, und der letzte Teil, `:path`, sagt ihm, dass der Parameter mit jedem *Pfad* übereinstimmen sollte.
+In this case, the name of the parameter is `file_path`, and the last part, `:path`, tells it that the parameter should match any *path*.
 
-Sie verwenden das also wie folgt:
+So, you can use it with:
 
 {* ../../docs_src/path_params/tutorial004.py hl[6] *}
 
-/// tip | Tipp
+/// tip
 
-Der Parameter könnte `/home/johndoe/myfile.txt` enthalten müssen, mit einem führenden Schrägstrich (`/`).
+You might need the parameter to contain `/home/johndoe/myfile.txt`, with a leading slash (`/`).
 
-In dem Fall wäre die URL: `/files//home/johndoe/myfile.txt`, mit einem doppelten Schrägstrich (`//`) zwischen `files` und `home`.
+In that case, the URL would be: `/files//home/johndoe/myfile.txt`, with a double slash (`//`) between `files` and `home`.
 
 ///
 
-## Zusammenfassung { #recap }
+## Recap { #recap }
 
-Mit **FastAPI** erhalten Sie mittels kurzer, intuitiver und Standard-Python-Typdeklarationen:
+With **FastAPI**, by using short, intuitive and standard Python type declarations, you get:
 
-* Editor-Unterstützung: Fehlerprüfungen, Codevervollständigung, usw.
-* Daten „<dfn title="Den String, der von einem HTTP-Request kommt, in Python-Daten konvertieren">parsen</dfn>“
-* Datenvalidierung
-* API-Annotation und automatische Dokumentation
+* Editor support: error checks, autocompletion, etc.
+* Data "<dfn title="converting the string that comes from an HTTP request into Python data">parsing</dfn>"
+* Data validation
+* API annotation and automatic documentation
 
-Und Sie müssen sie nur einmal deklarieren.
+And you only have to declare them once.
 
-Das ist wahrscheinlich der wichtigste sichtbare Vorteil von **FastAPI** im Vergleich zu alternativen Frameworks (abgesehen von der rohen Performanz).
+That's probably the main visible advantage of **FastAPI** compared to alternative frameworks (apart from the raw performance).
