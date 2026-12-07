@@ -1,5 +1,6 @@
 """Dump chunks for specific source files — used to debug retrieval failures."""
 import chromadb
+
 client = chromadb.PersistentClient(path="chroma_db")
 collection = client.get_collection("docs")
 

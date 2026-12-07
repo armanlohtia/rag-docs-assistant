@@ -4,6 +4,7 @@ Run: streamlit run ui/app.py
 Requires the FastAPI service to be running on http://127.0.0.1:8000
 """
 import os
+
 import requests
 import streamlit as st
 from dotenv import load_dotenv
@@ -56,7 +57,7 @@ if submitted and question.strip():
             )
         except requests.exceptions.HTTPError as e:
             st.error(f"API error {e.response.status_code}: {e.response.text}")
-        except Exception as e:
+        except Exception as e: # noqa: BLE001
             st.error(f"Unexpected error: {e}")
 
 # Render history, newest first

@@ -2,9 +2,10 @@
 Ingestion pipeline: docs/*.md -> chunk -> embed -> ChromaDB
 Run: python ingestion/ingest.py
 """
-from pathlib import Path
-import chromadb
 import os
+from pathlib import Path
+
+import chromadb
 from sentence_transformers import SentenceTransformer
 
 DOCS_DIR = Path("docs")
@@ -73,8 +74,8 @@ def main() -> None:
     try:
         client.delete_collection(COLLECTION_NAME)
         print("      Dropped existing collection (fresh rebuild)")
-    except Exception:
-        pass
+    except Exception as e:  # noqa: BLE001
+        print(f"      No existing collection to drop (or error: {e})")
 
     collection = client.create_collection(COLLECTION_NAME)
     collection.add(

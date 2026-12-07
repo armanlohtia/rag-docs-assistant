@@ -99,7 +99,7 @@ def query(req: QueryRequest) -> QueryResponse:
             temperature=0.1,
             max_tokens=512,
         )
-    except Exception as e:
+    except Exception as e: # noqa: BLE001
         raise HTTPException(status_code=502, detail=f"LLM call failed: {e}")
 
     answer = completion.choices[0].message.content.strip()

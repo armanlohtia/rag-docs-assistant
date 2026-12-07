@@ -4,6 +4,7 @@ These verify the RAG pipeline imports and the vector store is queryable,
 but they do NOT call the LLM.
 """
 from pathlib import Path
+
 import chromadb
 from sentence_transformers import SentenceTransformer
 
