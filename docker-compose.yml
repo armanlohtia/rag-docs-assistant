@@ -1,0 +1,24 @@
+services:
+  api:
+    image: rag-api:local
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY}
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  ui:
+    image: rag-ui:local
+    build:
+      context: .
+      dockerfile: Dockerfile.ui
+    environment:
+      - API_URL=http://api:8000
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
+    restart: unless-stopped

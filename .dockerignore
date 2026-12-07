@@ -1,0 +1,23 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Git
+.git/
+.gitignore
+
+# Local dev
+.env
+*.log
+
+# VS Code
+.vscode/
+.idea/
+
+# Screenshots & docs we don't need in the image
+screenshots/
+
+# CI
+.github/
