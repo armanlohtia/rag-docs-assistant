@@ -11,6 +11,7 @@ __pycache__/
 # Local dev
 .env
 *.log
+chroma_db/
 
 # VS Code
 .vscode/

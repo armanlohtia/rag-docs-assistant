@@ -36,11 +36,10 @@ COPY --from=builder /usr/local/bin /usr/local/bin
 COPY app/ ./app/
 COPY ingestion/ ./ingestion/
 COPY docs/ ./docs/
-COPY chroma_db/ ./chroma_db/
 
-# Pre-download the embedding model so the container doesn't fetch it at runtime.
-# Runs as root once, then the appuser owns it.
+# Pre-download the embedding model AND build the ChromaDB
 RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('all-MiniLM-L6-v2')" && \
+    python ingestion/ingest.py && \
     chown -R appuser:appuser /root/.cache /app
 
 USER appuser
